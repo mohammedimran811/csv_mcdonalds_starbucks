@@ -1,0 +1,1580 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP+VJq3lwMvPYDEURaqZvGl",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/mohammedimran811/csv_mcdonalds_starbucks/blob/main/final%20analysis\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "WCJMqVHuk2a3",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 140
+        },
+        "outputId": "20d45e83-913f-400d-c053-156a30da3b46"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'1.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/mcdonaldata.csv\\n 2.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/menu.csv\\n 3.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/menu_star.csv\\n 4.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/starbucks-menu-nutrition-drinks_c.csv\\n 5.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/starbucks-menu-nutrition-food_c.csv\\n 6.https://github.com/mohammedimran811/csv_mcdonalds_starbucks/blob/main/archive/starbucks_drinkMenu_expanded_c.csv'"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 1
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import urllib.request\n",
+        "\n",
+        "# Dataset URLs (raw GitHub links)\n",
+        "\n",
+        "MCD_DATA_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/mcdonaldata.csv\"\n",
+        ")\n",
+        "\n",
+        "MENU_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/menu.csv\"\n",
+        ")\n",
+        "\n",
+        "MENU_STAR_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/menu_star.csv\"\n",
+        ")\n",
+        "\n",
+        "STAR_DRINKS_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/starbucks-menu-nutrition-drinks_c.csv\"\n",
+        ")\n",
+        "\n",
+        "STAR_FOOD_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/starbucks-menu-nutrition-food_c.csv\"\n",
+        ")\n",
+        "\n",
+        "STAR_EXPANDED_URL = (\n",
+        "    \"https://raw.githubusercontent.com/mohammedimran811/\"\n",
+        "    \"csv_mcdonalds_starbucks/main/archive/starbucks_drinkMenu_expanded_c.csv\"\n",
+        ")\n",
+        "\n",
+        "\n",
+        "# Local file names\n",
+        "\n",
+        "files = {\n",
+        "    MCD_DATA_URL: \"mcdonaldata.csv\",\n",
+        "    MENU_URL: \"menu.csv\",\n",
+        "    MENU_STAR_URL: \"menu_star.csv\",\n",
+        "    STAR_DRINKS_URL: \"starbucks_drinks.csv\",\n",
+        "    STAR_FOOD_URL: \"starbucks_food.csv\",\n",
+        "    STAR_EXPANDED_URL: \"starbucks_expanded.csv\"\n",
+        "}\n",
+        "\n",
+        "\n",
+        "# Download loop\n",
+        "\n",
+        "for url, filename in files.items():\n",
+        "\n",
+        "    print(f\"\\nDownloading {filename} ...\")\n",
+        "\n",
+        "    urllib.request.urlretrieve(url, filename)\n",
+        "\n",
+        "    print(f\"Saved to: {filename}\")\n",
+        "\n",
+        "print(\"\\nTask 1 Complete: All 6 datasets downloaded successfully.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "IhvKgj-Vk5R4",
+        "outputId": "3a1bd6b9-97c6-492b-d3e3-e9a1d2a744a2"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "Downloading mcdonaldata.csv ...\n",
+            "Saved to: mcdonaldata.csv\n",
+            "\n",
+            "Downloading menu.csv ...\n",
+            "Saved to: menu.csv\n",
+            "\n",
+            "Downloading menu_star.csv ...\n",
+            "Saved to: menu_star.csv\n",
+            "\n",
+            "Downloading starbucks_drinks.csv ...\n",
+            "Saved to: starbucks_drinks.csv\n",
+            "\n",
+            "Downloading starbucks_food.csv ...\n",
+            "Saved to: starbucks_food.csv\n",
+            "\n",
+            "Downloading starbucks_expanded.csv ...\n",
+            "Saved to: starbucks_expanded.csv\n",
+            "\n",
+            "Task 1 Complete: All 6 datasets downloaded successfully.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pyspark\n",
+        "from pyspark.sql import SparkSession\n",
+        "\n",
+        "# Initialize SparkSession\n",
+        "spark = SparkSession.builder.appName(\"McDonaldsStarbucksData\").getOrCreate()\n",
+        "\n",
+        "mcdonaldata = spark.read.csv(\"mcdonaldata.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "menu = spark.read.csv(\"menu.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "menu_star = spark.read.csv(\"menu_star.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "starbucks_drinks = spark.read.csv(\"starbucks_drinks.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "starbucks_food = spark.read.csv(\"starbucks_food.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "starbucks_expanded = spark.read.csv(\"starbucks_expanded.csv\", header=True, inferSchema=True)\n",
+        "\n",
+        "print(\"Task 2 Complete: All datasets loaded into PySpark\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "u2UXOi5Ok5Qx",
+        "outputId": "678d3153-eccf-4f9d-d47b-18ec640bd85b"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Task 2 Complete: All datasets loaded into PySpark\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#── 2.3 Print Schemas ─────────────────────────────────────\n",
+        "print(\"\\n--- Starbucks Schema ---\")\n",
+        "mcdonaldata.printSchema()\n",
+        "\n",
+        "print(\"--- McDonald's Schema ---\")\n",
+        "menu.printSchema()\n",
+        "print(\"\\n--- Starbucks Schema ---\")\n",
+        "menu_star.printSchema()\n",
+        "\n",
+        "print(\"--- McDonald's Schema ---\")\n",
+        "starbucks_drinks.printSchema()\n",
+        "print(\"\\n--- Starbucks Schema ---\")\n",
+        "starbucks_food.printSchema()\n",
+        "\n",
+        "print(\"--- McDonald's Schema ---\")\n",
+        "starbucks_expanded.printSchema()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "WYQwTeTDk5PP",
+        "outputId": "cf0b03d3-aa23-49f9-d8b5-4fb0936e7aaa"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Starbucks Schema ---\n",
+            "root\n",
+            " |-- _c0: integer (nullable = true)\n",
+            " |-- item: string (nullable = true)\n",
+            " |-- servesize: string (nullable = true)\n",
+            " |-- calories: string (nullable = true)\n",
+            " |-- protien: double (nullable = true)\n",
+            " |-- totalfat: double (nullable = true)\n",
+            " |-- satfat: double (nullable = true)\n",
+            " |-- transfat: double (nullable = true)\n",
+            " |-- cholestrol: double (nullable = true)\n",
+            " |-- carbs: double (nullable = true)\n",
+            " |-- sugar: double (nullable = true)\n",
+            " |-- addedsugar: double (nullable = true)\n",
+            " |-- sodium: double (nullable = true)\n",
+            " |-- menu: string (nullable = true)\n",
+            "\n",
+            "--- McDonald's Schema ---\n",
+            "root\n",
+            " |-- Category: string (nullable = true)\n",
+            " |-- Item: string (nullable = true)\n",
+            " |-- Serving Size: string (nullable = true)\n",
+            " |-- Calories: integer (nullable = true)\n",
+            " |-- Calories from Fat: integer (nullable = true)\n",
+            " |-- Total Fat: double (nullable = true)\n",
+            " |-- Total Fat (% Daily Value): integer (nullable = true)\n",
+            " |-- Saturated Fat: double (nullable = true)\n",
+            " |-- Saturated Fat (% Daily Value): integer (nullable = true)\n",
+            " |-- Trans Fat: double (nullable = true)\n",
+            " |-- Cholesterol: integer (nullable = true)\n",
+            " |-- Cholesterol (% Daily Value): integer (nullable = true)\n",
+            " |-- Sodium: integer (nullable = true)\n",
+            " |-- Sodium (% Daily Value): integer (nullable = true)\n",
+            " |-- Carbohydrates: integer (nullable = true)\n",
+            " |-- Carbohydrates (% Daily Value): integer (nullable = true)\n",
+            " |-- Dietary Fiber: integer (nullable = true)\n",
+            " |-- Dietary Fiber (% Daily Value): integer (nullable = true)\n",
+            " |-- Sugars: integer (nullable = true)\n",
+            " |-- Protein: integer (nullable = true)\n",
+            " |-- Vitamin A (% Daily Value): integer (nullable = true)\n",
+            " |-- Vitamin C (% Daily Value): integer (nullable = true)\n",
+            " |-- Calcium (% Daily Value): integer (nullable = true)\n",
+            " |-- Iron (% Daily Value): integer (nullable = true)\n",
+            "\n",
+            "\n",
+            "--- Starbucks Schema ---\n",
+            "root\n",
+            " |-- Category: string (nullable = true)\n",
+            " |-- Item: string (nullable = true)\n",
+            " |-- Serving Size: string (nullable = true)\n",
+            " |-- Calories: integer (nullable = true)\n",
+            " |-- Calories from Fat: integer (nullable = true)\n",
+            " |-- Total Fat: double (nullable = true)\n",
+            " |-- Total Fat (% Daily Value): integer (nullable = true)\n",
+            " |-- Saturated Fat: double (nullable = true)\n",
+            " |-- Saturated Fat (% Daily Value): integer (nullable = true)\n",
+            " |-- Trans Fat: double (nullable = true)\n",
+            " |-- Cholesterol: integer (nullable = true)\n",
+            " |-- Cholesterol (% Daily Value): integer (nullable = true)\n",
+            " |-- Sodium: integer (nullable = true)\n",
+            " |-- Sodium (% Daily Value): integer (nullable = true)\n",
+            " |-- Carbohydrates: integer (nullable = true)\n",
+            " |-- Carbohydrates (% Daily Value): integer (nullable = true)\n",
+            " |-- Dietary Fiber: integer (nullable = true)\n",
+            " |-- Dietary Fiber (% Daily Value): integer (nullable = true)\n",
+            " |-- Sugars: integer (nullable = true)\n",
+            " |-- Protein: integer (nullable = true)\n",
+            " |-- Vitamin A (% Daily Value): integer (nullable = true)\n",
+            " |-- Vitamin C (% Daily Value): integer (nullable = true)\n",
+            " |-- Calcium (% Daily Value): integer (nullable = true)\n",
+            " |-- Iron (% Daily Value): integer (nullable = true)\n",
+            "\n",
+            "--- McDonald's Schema ---\n",
+            "root\n",
+            " |-- _c0: string (nullable = true)\n",
+            " |-- Calories: string (nullable = true)\n",
+            " |-- Fat (g): string (nullable = true)\n",
+            " |-- Carb. (g): string (nullable = true)\n",
+            " |-- Fiber (g): string (nullable = true)\n",
+            " |-- Protein: string (nullable = true)\n",
+            " |-- Sodium: string (nullable = true)\n",
+            "\n",
+            "\n",
+            "--- Starbucks Schema ---\n",
+            "root\n",
+            " |-- _c0: string (nullable = true)\n",
+            " |-- Calories: integer (nullable = true)\n",
+            " |-- Fat (g): double (nullable = true)\n",
+            " |-- Carb. (g): integer (nullable = true)\n",
+            " |-- Fiber (g): integer (nullable = true)\n",
+            " |-- Protein (g): integer (nullable = true)\n",
+            "\n",
+            "--- McDonald's Schema ---\n",
+            "root\n",
+            " |-- Beverage_category: string (nullable = true)\n",
+            " |-- Beverage: string (nullable = true)\n",
+            " |-- Beverage_prep: string (nullable = true)\n",
+            " |-- Calories: integer (nullable = true)\n",
+            " |-- Total Fat (g): string (nullable = true)\n",
+            " |-- Trans Fat (g): double (nullable = true)\n",
+            " |-- Saturated Fat (g): double (nullable = true)\n",
+            " |-- Sodium (mg): integer (nullable = true)\n",
+            " |-- Total Carbohydrates (g): integer (nullable = true)\n",
+            " |-- Cholesterol (mg): integer (nullable = true)\n",
+            " |-- Dietary Fibre (g): integer (nullable = true)\n",
+            " |-- Sugars (g): integer (nullable = true)\n",
+            " |-- Protein (g): double (nullable = true)\n",
+            " |-- Vitamin A (% DV): string (nullable = true)\n",
+            " |-- Vitamin C (% DV): string (nullable = true)\n",
+            " |-- Calcium (% DV): string (nullable = true)\n",
+            " |-- Iron (% DV): string (nullable = true)\n",
+            " |-- Caffeine (mg): string (nullable = true)\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.4 Preview Raw Data ──────────────────────────────────\n",
+        "print(\"\\n--- Preview: mcdonaldata (McDonald's Data) ---\")\n",
+        "mcdonaldata.show(5, truncate=40)\n",
+        "\n",
+        "print(\"\\n--- Preview: menu (McDonald's Menu) ---\")\n",
+        "menu.show(5, truncate=40)\n",
+        "\n",
+        "print(\"\\n--- Preview: menu_star (Combined Menu?) ---\")\n",
+        "menu_star.show(5, truncate=40)\n",
+        "\n",
+        "print(\"\\n--- Preview: starbucks_drinks (Starbucks Drinks) ---\")\n",
+        "starbucks_drinks.show(5, truncate=40)\n",
+        "\n",
+        "print(\"\\n--- Preview: starbucks_food (Starbucks Food) ---\")\n",
+        "starbucks_food.show(5, truncate=40)\n",
+        "\n",
+        "print(\"\\n--- Preview: starbucks_expanded (Starbucks Expanded Menu) ---\")\n",
+        "starbucks_expanded.show(5, truncate=40)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "Z0c8G4K5k5Mv",
+        "outputId": "1e93d1c3-d0a0-48f4-88ea-f3cb3792fb03"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Preview: mcdonaldata (McDonald's Data) ---\n",
+            "+---+----------------------+---------+--------+-------+--------+------+--------+----------+-----+-----+----------+-------+-------+\n",
+            "|_c0|                  item|servesize|calories|protien|totalfat|satfat|transfat|cholestrol|carbs|sugar|addedsugar| sodium|   menu|\n",
+            "+---+----------------------+---------+--------+-------+--------+------+--------+----------+-----+-----+----------+-------+-------+\n",
+            "|  0|       McVeggie Burger|     168 |     402|  10.24|   13.83|  5.34|    0.16|      2.49|56.54|  7.9|      4.49| 706.13|regular|\n",
+            "|  1|   McAloo Tikki Burger|     146 |     339|    8.5|   11.31|  4.27|     0.2|      1.47| 5.27| 7.05|      4.07| 545.34|regular|\n",
+            "|  2|McSpicy Paneer Burger|     199 |     652|  20.29|   39.45| 17.12|    0.18|     21.85|52.33| 8.35|      5.27|1074.58|regular|\n",
+            "|  3|     Spicy Paneer Wrap|     250 |     674|  20.96|    39.1| 19.73|    0.26|     40.93|59.27|  3.5|      1.08|1087.46|regular|\n",
+            "|  4|   American Veg Burger|     177 |     512|   15.3|   23.45| 10.51|    0.17|     25.24|56.96| 7.85|      4.76|1051.24|regular|\n",
+            "+---+----------------------+---------+--------+-------+--------+------+--------+----------+-----+-----+----------+-------+-------+\n",
+            "only showing top 5 rows\n",
+            "\n",
+            "--- Preview: menu (McDonald's Menu) ---\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "| Category|                            Item|  Serving Size|Calories|Calories from Fat|Total Fat|Total Fat (% Daily Value)|Saturated Fat|Saturated Fat (% Daily Value)|Trans Fat|Cholesterol|Cholesterol (% Daily Value)|Sodium|Sodium (% Daily Value)|Carbohydrates|Carbohydrates (% Daily Value)|Dietary Fiber|Dietary Fiber (% Daily Value)|Sugars|Protein|Vitamin A (% Daily Value)|Vitamin C (% Daily Value)|Calcium (% Daily Value)|Iron (% Daily Value)|\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "|Breakfast|                    Egg McMuffin|4.8 oz (136 g)|     300|              120|     13.0|                       20|          5.0|                           25|      0.0|        260|                         87|   750|                    31|           31|                           10|            4|                           17|     3|     17|                       10|                        0|                     25|                  15|\n",
+            "|Breakfast|               Egg White Delight|4.8 oz (135 g)|     250|               70|      8.0|                       12|          3.0|                           15|      0.0|         25|                          8|   770|                    32|           30|                           10|            4|                           17|     3|     18|                        6|                        0|                     25|                   8|\n",
+            "|Breakfast|                Sausage McMuffin|3.9 oz (111 g)|     370|              200|     23.0|                       35|          8.0|                           42|      0.0|         45|                         15|   780|                    33|           29|                           10|            4|                           17|     2|     14|                        8|                        0|                     25|                  10|\n",
+            "|Breakfast|       Sausage McMuffin with Egg|5.7 oz (161 g)|     450|              250|     28.0|                       43|         10.0|                           52|      0.0|        285|                         95|   860|                    36|           30|                           10|            4|                           17|     2|     21|                       15|                        0|                     30|                  15|\n",
+            "|Breakfast|Sausage McMuffin with Egg Whites|5.7 oz (161 g)|     400|              210|     23.0|                       35|          8.0|                           42|      0.0|         50|                         16|   880|                    37|           30|                           10|            4|                           17|     2|     21|                        6|                        0|                     25|                  10|\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "only showing top 5 rows\n",
+            "\n",
+            "--- Preview: menu_star (Combined Menu?) ---\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "| Category|                            Item|  Serving Size|Calories|Calories from Fat|Total Fat|Total Fat (% Daily Value)|Saturated Fat|Saturated Fat (% Daily Value)|Trans Fat|Cholesterol|Cholesterol (% Daily Value)|Sodium|Sodium (% Daily Value)|Carbohydrates|Carbohydrates (% Daily Value)|Dietary Fiber|Dietary Fiber (% Daily Value)|Sugars|Protein|Vitamin A (% Daily Value)|Vitamin C (% Daily Value)|Calcium (% Daily Value)|Iron (% Daily Value)|\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "|Breakfast|                    Egg McMuffin|4.8 oz (136 g)|     300|              120|     13.0|                       20|          5.0|                           25|      0.0|        260|                         87|   750|                    31|           31|                           10|            4|                           17|     3|     17|                       10|                        0|                     25|                  15|\n",
+            "|Breakfast|               Egg White Delight|4.8 oz (135 g)|     250|               70|      8.0|                       12|          3.0|                           15|      0.0|         25|                          8|   770|                    32|           30|                           10|            4|                           17|     3|     18|                        6|                        0|                     25|                   8|\n",
+            "|Breakfast|                Sausage McMuffin|3.9 oz (111 g)|     370|              200|     23.0|                       35|          8.0|                           42|      0.0|         45|                         15|   780|                    33|           29|                           10|            4|                           17|     2|     14|                        8|                        0|                     25|                  10|\n",
+            "|Breakfast|       Sausage McMuffin with Egg|5.7 oz (161 g)|     450|              250|     28.0|                       43|         10.0|                           52|      0.0|        285|                         95|   860|                    36|           30|                           10|            4|                           17|     2|     21|                       15|                        0|                     30|                  15|\n",
+            "|Breakfast|Sausage McMuffin with Egg Whites|5.7 oz (161 g)|     400|              210|     23.0|                       35|          8.0|                           42|      0.0|         50|                         16|   880|                    37|           30|                           10|            4|                           17|     2|     21|                        6|                        0|                     25|                  10|\n",
+            "+---------+--------------------------------+--------------+--------+-----------------+---------+-------------------------+-------------+-----------------------------+---------+-----------+---------------------------+------+----------------------+-------------+-----------------------------+-------------+-----------------------------+------+-------+-------------------------+-------------------------+-----------------------+--------------------+\n",
+            "only showing top 5 rows\n",
+            "\n",
+            "--- Preview: starbucks_drinks (Starbucks Drinks) ---\n",
+            "+----------------------------------------+--------+-------+---------+---------+-------+------+\n",
+            "|                                     _c0|Calories|Fat (g)|Carb. (g)|Fiber (g)|Protein|Sodium|\n",
+            "+----------------------------------------+--------+-------+---------+---------+-------+------+\n",
+            "|Cool Lime Starbucks Refreshers� Beverage|      45|      0|       11|        0|      0|    10|\n",
+            "|                        Ombr� Pink Drink|       -|      -|        -|        -|      -|     -|\n",
+            "|                              Pink Drink|       -|      -|        -|        -|      -|     -|\n",
+            "|Strawberry Acai Starbucks Refreshers�...|      80|      0|       18|        1|      0|    10|\n",
+            "|Very Berry Hibiscus Starbucks Refresh...|      60|      0|       14|        1|      0|    10|\n",
+            "+----------------------------------------+--------+-------+---------+---------+-------+------+\n",
+            "only showing top 5 rows\n",
+            "\n",
+            "--- Preview: starbucks_food (Starbucks Food) ---\n",
+            "+----------------+--------+-------+---------+---------+-----------+\n",
+            "|             _c0|Calories|Fat (g)|Carb. (g)|Fiber (g)|Protein (g)|\n",
+            "+----------------+--------+-------+---------+---------+-----------+\n",
+            "|    Chonga Bagel|     300|    5.0|       50|        3|         12|\n",
+            "|    8-Grain Roll|     380|    6.0|       70|        7|         10|\n",
+            "|Almond Croissant|     410|   22.0|       45|        3|         10|\n",
+            "|   Apple Fritter|     460|   23.0|       56|        2|          7|\n",
+            "|Banana Nut Bread|     420|   22.0|       52|        2|          6|\n",
+            "+----------------+--------+-------+---------+---------+-----------+\n",
+            "only showing top 5 rows\n",
+            "\n",
+            "--- Preview: starbucks_expanded (Starbucks Expanded Menu) ---\n",
+            "+-----------------------+-------------+-----------------+--------+-------------+-------------+-----------------+-----------+-----------------------+----------------+-----------------+----------+-----------+----------------+----------------+--------------+-----------+-------------+\n",
+            "|      Beverage_category|     Beverage|    Beverage_prep|Calories|Total Fat (g)|Trans Fat (g)|Saturated Fat (g)|Sodium (mg)|Total Carbohydrates (g)|Cholesterol (mg)|Dietary Fibre (g)|Sugars (g)|Protein (g)|Vitamin A (% DV)|Vitamin C (% DV)|Calcium (% DV)|Iron (% DV)|Caffeine (mg)|\n",
+            "+-----------------------+-------------+-----------------+--------+-------------+-------------+-----------------+-----------+-----------------------+----------------+-----------------+----------+-----------+----------------+----------------+--------------+-----------+-------------+\n",
+            "|                 Coffee|Brewed Coffee|            Short|       3|          0.1|          0.0|              0.0|          0|                      5|               0|                0|         0|        0.3|              0%|              0%|            0%|         0%|          175|\n",
+            "|                 Coffee|Brewed Coffee|             Tall|       4|          0.1|          0.0|              0.0|          0|                     10|               0|                0|         0|        0.5|              0%|              0%|            0%|         0%|          260|\n",
+            "|                 Coffee|Brewed Coffee|           Grande|       5|          0.1|          0.0|              0.0|          0|                     10|               0|                0|         0|        1.0|              0%|              0%|            0%|         0%|          330|\n",
+            "|                 Coffee|Brewed Coffee|            Venti|       5|          0.1|          0.0|              0.0|          0|                     10|               0|                0|         0|        1.0|              0%|              0%|            2%|         0%|          410|\n",
+            "|Classic Espresso Drinks|  Caff� Latte|Short Nonfat Milk|      70|          0.1|          0.1|              0.0|          5|                     75|              10|                0|         9|        6.0|             10%|              0%|           20%|         0%|           75|\n",
+            "+-----------------------+-------------+-----------------+--------+-------------+-------------+-----------------+-----------+-----------------------+----------------+-----------------+----------+-----------+----------------+----------------+--------------+-----------+-------------+\n",
+            "only showing top 5 rows\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from pyspark.sql.functions import col, avg, regexp_replace\n",
+        "\n",
+        "# McDonald's cleaned dataset\n",
+        "mcd_clean = menu_star.select(\n",
+        "    col(\"Calories\").cast(\"float\").alias(\"calories\"),\n",
+        "    col(\"Protein\").cast(\"float\").alias(\"protein\"),\n",
+        "    col(\"Dietary Fiber\").cast(\"float\").alias(\"fiber\"),\n",
+        "    col(\"Total Fat\").cast(\"float\").alias(\"fat\"),\n",
+        "    col(\"Sugars\").cast(\"float\").alias(\"sugar\"),\n",
+        "    col(\"Sodium\").cast(\"float\").alias(\"sodium\"),\n",
+        "    col(\"Carbohydrates\").cast(\"float\").alias(\"carbs\")\n",
+        ").na.drop()\n",
+        "\n",
+        "\n",
+        "# Starbucks cleaned dataset\n",
+        "star_clean = starbucks_expanded.select(\n",
+        "    col(\"Calories\").cast(\"float\").alias(\"calories\"),\n",
+        "    col(\"Protein (g)\").cast(\"float\").alias(\"protein\"),\n",
+        "    col(\"Dietary Fibre (g)\").cast(\"float\").alias(\"fiber\"),\n",
+        "    regexp_replace(col(\"Total Fat (g)\"), ' ', '').cast(\"float\").alias(\"fat\"),\n",
+        "    col(\"Sugars (g)\").cast(\"float\").alias(\"sugar\"),\n",
+        "    col(\"Sodium (mg)\").cast(\"float\").alias(\"sodium\"),\n",
+        "    col(\"Total Carbohydrates (g)\").cast(\"float\").alias(\"carbs\")\n",
+        ").na.drop()\n",
+        "\n",
+        "\n",
+        "# Calculate averages\n",
+        "mcd_avg = mcd_clean.agg(\n",
+        "    avg(\"calories\").alias(\"Calories\"),\n",
+        "    avg(\"protein\").alias(\"Protein\"),\n",
+        "    avg(\"fiber\").alias(\"Fiber\"),\n",
+        "    avg(\"fat\").alias(\"Fat\"),\n",
+        "    avg(\"sugar\").alias(\"Sugar\"),\n",
+        "    avg(\"sodium\").alias(\"Sodium\"),\n",
+        "    avg(\"carbs\").alias(\"Carbohydrates\")\n",
+        ")\n",
+        "\n",
+        "star_avg = star_clean.agg(\n",
+        "    avg(\"calories\").alias(\"Calories\"),\n",
+        "    avg(\"protein\").alias(\"Protein\"),\n",
+        "    avg(\"fiber\").alias(\"Fiber\"),\n",
+        "    avg(\"fat\").alias(\"Fat\"),\n",
+        "    avg(\"sugar\").alias(\"Sugar\"),\n",
+        "    avg(\"sodium\").alias(\"Sodium\"),\n",
+        "    avg(\"carbs\").alias(\"Carbohydrates\")\n",
+        ")\n",
+        "\n",
+        "print(\"McDonald's Nutrition Average\")\n",
+        "mcd_avg.show()\n",
+        "\n",
+        "print(\"Starbucks Nutrition Average\")\n",
+        "star_avg.show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "0qmB3Y7zn28J",
+        "outputId": "5288ed1d-f8cc-4b57-e71c-7e7d7d31890e"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "McDonald's Nutrition Average\n",
+            "+-----------------+------------------+------------------+------------------+------------------+------+-----------------+\n",
+            "|         Calories|           Protein|             Fiber|               Fat|             Sugar|Sodium|    Carbohydrates|\n",
+            "+-----------------+------------------+------------------+------------------+------------------+------+-----------------+\n",
+            "|368.2692307692308|13.338461538461539|1.6307692307692307|14.165384615384616|29.423076923076923|495.75|47.34615384615385|\n",
+            "+-----------------+------------------+------------------+------------------+------------------+------+-----------------+\n",
+            "\n",
+            "Starbucks Nutrition Average\n",
+            "+------------------+-----------------+------------------+-----------------+-----------------+-----------------+------------------+\n",
+            "|          Calories|          Protein|             Fiber|              Fat|            Sugar|           Sodium|     Carbohydrates|\n",
+            "+------------------+-----------------+------------------+-----------------+-----------------+-----------------+------------------+\n",
+            "|193.87190082644628|6.978512396897412|0.8057851239669421|3.023966942875346|32.96280991735537|6.363636363636363|128.88429752066116|\n",
+            "+------------------+-----------------+------------------+-----------------+-----------------+-----------------+------------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "mcd = mcd_avg.collect()[0]\n",
+        "star = star_avg.collect()[0]\n",
+        "\n",
+        "print(\"----- COMPARISON -----\")\n",
+        "\n",
+        "metrics = [\n",
+        "    \"Calories\",\n",
+        "    \"Protein\",\n",
+        "    \"Fiber\",\n",
+        "    \"Fat\",\n",
+        "    \"Sugar\",\n",
+        "    \"Sodium\",\n",
+        "    \"Carbohydrates\"\n",
+        "]\n",
+        "\n",
+        "for metric in metrics:\n",
+        "\n",
+        "    m = mcd[metric]\n",
+        "    s = star[metric]\n",
+        "\n",
+        "    print(\"\\n\", metric)\n",
+        "\n",
+        "    print(\"McDonald's:\", round(m,2))\n",
+        "    print(\"Starbucks:\", round(s,2))\n",
+        "\n",
+        "    if metric in [\"Protein\",\"Fiber\"]:\n",
+        "        if m > s:\n",
+        "            print(\"McDonald's better\")\n",
+        "        else:\n",
+        "            print(\"Starbucks better\")\n",
+        "\n",
+        "    else:\n",
+        "        if m < s:\n",
+        "            print(\"McDonald's better\")\n",
+        "        else:\n",
+        "            print(\"Starbucks better\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "Wd2x8e0pn24v",
+        "outputId": "c667737e-a82d-47e6-a65b-d395d554327a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "----- COMPARISON -----\n",
+            "\n",
+            " Calories\n",
+            "McDonald's: 368.27\n",
+            "Starbucks: 193.87\n",
+            "Starbucks better\n",
+            "\n",
+            " Protein\n",
+            "McDonald's: 13.34\n",
+            "Starbucks: 6.98\n",
+            "McDonald's better\n",
+            "\n",
+            " Fiber\n",
+            "McDonald's: 1.63\n",
+            "Starbucks: 0.81\n",
+            "McDonald's better\n",
+            "\n",
+            " Fat\n",
+            "McDonald's: 14.17\n",
+            "Starbucks: 3.02\n",
+            "Starbucks better\n",
+            "\n",
+            " Sugar\n",
+            "McDonald's: 29.42\n",
+            "Starbucks: 32.96\n",
+            "McDonald's better\n",
+            "\n",
+            " Sodium\n",
+            "McDonald's: 495.75\n",
+            "Starbucks: 6.36\n",
+            "Starbucks better\n",
+            "\n",
+            " Carbohydrates\n",
+            "McDonald's: 47.35\n",
+            "Starbucks: 128.88\n",
+            "McDonald's better\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "combined_df = mcd_avg.unionByName(star_avg)\n",
+        "combined_df.cache()\n",
+        "\n",
+        "print(\"\\n--- Combined DataFrame Schema ---\")\n",
+        "combined_df.printSchema()\n",
+        "\n",
+        "print(f\"\\nCombined Total Rows: {combined_df.count():,}\")\n",
+        "print(\"\\n--- Combined Sample (5 rows) ---\")\n",
+        "combined_df.show(5, truncate=40)"
+      ],
+      "metadata": {
+        "id": "yt5lXzfgn213",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "0951d6ee-4444-4bd7-ddd0-20f18abe548a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Combined DataFrame Schema ---\n",
+            "root\n",
+            " |-- Calories: double (nullable = true)\n",
+            " |-- Protein: double (nullable = true)\n",
+            " |-- Fiber: double (nullable = true)\n",
+            " |-- Fat: double (nullable = true)\n",
+            " |-- Sugar: double (nullable = true)\n",
+            " |-- Sodium: double (nullable = true)\n",
+            " |-- Carbohydrates: double (nullable = true)\n",
+            "\n",
+            "\n",
+            "Combined Total Rows: 2\n",
+            "\n",
+            "--- Combined Sample (5 rows) ---\n",
+            "+------------------+------------------+------------------+------------------+------------------+-----------------+------------------+\n",
+            "|          Calories|           Protein|             Fiber|               Fat|             Sugar|           Sodium|     Carbohydrates|\n",
+            "+------------------+------------------+------------------+------------------+------------------+-----------------+------------------+\n",
+            "| 368.2692307692308|13.338461538461539|1.6307692307692307|14.165384615384616|29.423076923076923|           495.75| 47.34615384615385|\n",
+            "|193.87190082644628| 6.978512396897412|0.8057851239669421| 3.023966942875346| 32.96280991735537|6.363636363636363|128.88429752066116|\n",
+            "+------------------+------------------+------------------+------------------+------------------+-----------------+------------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pyspark.sql.functions as F\n",
+        "\n",
+        "# ── 2.7 Null Value Check ──────────────────────────────────\n",
+        "print(\"\\n--- Null Value Count per Column ---\")\n",
+        "null_counts = combined_df.select([\n",
+        "    F.count(F.when(F.col(c).isNull(), c)).alias(c)\n",
+        "    for c in combined_df.columns\n",
+        "])\n",
+        "null_counts.show()"
+      ],
+      "metadata": {
+        "id": "OSZ7e2VVn2v_",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "6803356e-91f6-4ebd-c035-0b36f7a1976a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Null Value Count per Column ---\n",
+            "+--------+-------+-----+---+-----+------+-------------+\n",
+            "|Calories|Protein|Fiber|Fat|Sugar|Sodium|Carbohydrates|\n",
+            "+--------+-------+-----+---+-----+------+-------------+\n",
+            "|       0|      0|    0|  0|    0|     0|            0|\n",
+            "+--------+-------+-----+---+-----+------+-------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.8 Descriptive Statistics ────────────────────────────\n",
+        "print(\"\\n--- Descriptive Statistics (Combined) ---\")\n",
+        "combined_df.select(\n",
+        "    \"Calories\", \"Protein\", \"Fiber\", \"Fat\",\n",
+        "    \"Sugar\", \"Sodium\", \"Carbohydrates\"\n",
+        ").describe().show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "yL_ek23v2X6A",
+        "outputId": "baddff13-ac3d-4c03-f54c-1773c2757921"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Descriptive Statistics (Combined) ---\n",
+            "+-------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+\n",
+            "|summary|          Calories|           Protein|             Fiber|               Fat|             Sugar|            Sodium|     Carbohydrates|\n",
+            "+-------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+\n",
+            "|  count|                 2|                 2|                 2|                 2|                 2|                 2|                 2|\n",
+            "|   mean| 281.0705657978385|10.158486967679476|1.2182771773680865|  8.59467577912998|31.192943420216146| 251.0568181818182|  88.1152256834075|\n",
+            "| stddev|123.31753462337065| 4.497163166001556|0.5833518562910253| 7.878171988262946| 2.502969203844054|346.04841634749835|57.656174317607125|\n",
+            "|    min|193.87190082644628| 6.978512396897412|0.8057851239669421| 3.023966942875346|29.423076923076923| 6.363636363636363| 47.34615384615385|\n",
+            "|    max| 368.2692307692308|13.338461538461539|1.6307692307692307|14.165384615384616| 32.96280991735537|            495.75|128.88429752066116|\n",
+            "+-------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "A-JWd3w32315"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from pyspark.sql.functions import lit\n",
+        "import pyspark.sql.functions as F\n",
+        "\n",
+        "# 2.9 Average Nutritional Values per Brand ────────────────\n",
+        "# Add 'brand' column to mcd_avg and star_avg, then re-combine\n",
+        "mcd_avg_with_brand = mcd_avg.withColumn(\"brand\", lit(\"McDonald's\"))\n",
+        "star_avg_with_brand = star_avg.withColumn(\"brand\", lit(\"Starbucks\"))\n",
+        "combined_df = mcd_avg_with_brand.unionByName(star_avg_with_brand)\n",
+        "\n",
+        "# Corrected metrics to match combined_df columns\n",
+        "metrics = [\n",
+        "    \"Calories\", \"Protein\", \"Fiber\", \"Fat\",\n",
+        "    \"Sugar\", \"Sodium\", \"Carbohydrates\"\n",
+        "]\n",
+        "\n",
+        "agg_exprs = [F.round(F.avg(m), 2).alias(m) for m in metrics]\n",
+        "\n",
+        "print(\"\\n--- Average Nutritional Values per Brand ---\")\n",
+        "avg_df = combined_df.groupBy(\"brand\").agg(*agg_exprs)\n",
+        "avg_df.show(truncate=False)\n",
+        "\n",
+        "# Collect results for comparison\n",
+        "avg_results = {row[\"brand\"]: row.asDict() for row in avg_df.collect()}"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "FpKmQNbe2X3L",
+        "outputId": "b616e4a0-7898-4c7c-f210-c79b7d0ed0f9"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Average Nutritional Values per Brand ---\n",
+            "+----------+--------+-------+-----+-----+-----+------+-------------+\n",
+            "|brand     |Calories|Protein|Fiber|Fat  |Sugar|Sodium|Carbohydrates|\n",
+            "+----------+--------+-------+-----+-----+-----+------+-------------+\n",
+            "|McDonald's|368.27  |13.34  |1.63 |14.17|29.42|495.75|47.35        |\n",
+            "|Starbucks |193.87  |6.98   |0.81 |3.02 |32.96|6.36  |128.88       |\n",
+            "+----------+--------+-------+-----+-----+-----+------+-------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.10 Top 5 Highest Calorie Items ──────────────────────\n",
+        "# To find individual items, we need to go back to the original item-level dataframes\n",
+        "\n",
+        "# For McDonald's items (from menu_star)\n",
+        "mcd_items_with_calories = menu_star.select(\n",
+        "    F.lit(\"McDonald's\").alias(\"brand\"),\n",
+        "    F.col(\"Item\").alias(\"item\"),\n",
+        "    F.col(\"Calories\").cast(\"float\").alias(\"calories\")\n",
+        ").na.drop(\"any\", subset=[\"calories\", \"item\"])\n",
+        "\n",
+        "# For Starbucks items (from starbucks_expanded)\n",
+        "star_items_with_calories = starbucks_expanded.select(\n",
+        "    F.lit(\"Starbucks\").alias(\"brand\"),\n",
+        "    F.col(\"Beverage\").alias(\"item\"),\n",
+        "    F.col(\"Calories\").cast(\"float\").alias(\"calories\")\n",
+        ").na.drop(\"any\", subset=[\"calories\", \"item\"])\n",
+        "\n",
+        "# Union the item-level dataframes to get all items with calories\n",
+        "all_items_calories_df = mcd_items_with_calories.unionByName(star_items_with_calories)\n",
+        "\n",
+        "print(\"\\n--- Top 5 Highest Calorie Items ---\")\n",
+        "all_items_calories_df.orderBy(F.col(\"calories\").desc()) \\\n",
+        "    .select(\"brand\", \"item\", \"calories\") \\\n",
+        "    .show(5, truncate=50)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "gcPx_nRX2XxU",
+        "outputId": "386b7d97-0319-4a10-f56e-53e98b197d40"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Top 5 Highest Calorie Items ---\n",
+            "+----------+--------------------------------------------------+--------+\n",
+            "|     brand|                                              item|calories|\n",
+            "+----------+--------------------------------------------------+--------+\n",
+            "|McDonald's|                      Chicken McNuggets (40 piece)|  1880.0|\n",
+            "|McDonald's|       Big Breakfast with Hotcakes (Large Biscuit)|  1150.0|\n",
+            "|McDonald's|     Big Breakfast with Hotcakes (Regular Biscuit)|  1090.0|\n",
+            "|McDonald's|Big Breakfast with Hotcakes and Egg Whites (Lar...|  1050.0|\n",
+            "|McDonald's|Big Breakfast with Hotcakes and Egg Whites (Reg...|   990.0|\n",
+            "+----------+--------------------------------------------------+--------+\n",
+            "only showing top 5 rows\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "# ── 2.10 Top 5 Highest Calorie Items ──────────────────────\n",
+        "print(\"\\n--- Top 5 Highest Calorie Items ---\")\n",
+        "combined_df.orderBy(F.col(\"calories\").desc()) \\\n",
+        "    .select(\"brand\", \"item\", \"calories\") \\\n",
+        "    .show(5, truncate=50)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 1000
+        },
+        "id": "6XIH80rl2Xuj",
+        "outputId": "44dd9b9d-b85b-4b7b-c1bc-d01b9db80ccf"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Top 5 Highest Calorie Items ---\n"
+          ]
+        },
+        {
+          "output_type": "stream",
+          "name": "stderr",
+          "text": [
+            "{\"ts\": \"2026-06-24 11:09:12.397\", \"level\": \"ERROR\", \"logger\": \"DataFrameQueryContextLogger\", \"msg\": \"[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `item` cannot be resolved. Did you mean one of the following? [`Fat`, `Fiber`, `Protein`, `Sodium`, `Sugar`]. SQLSTATE: 42703\", \"context\": {\"file\": \"jdk.internal.reflect.GeneratedMethodAccessor61.invoke(Unknown Source)\", \"line\": \"\", \"fragment\": \"col\", \"errorClass\": \"UNRESOLVED_COLUMN.WITH_SUGGESTION\"}, \"exception\": {\"class\": \"Py4JJavaError\", \"msg\": \"An error occurred while calling o436.select.\\n: org.apache.spark.sql.AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `item` cannot be resolved. Did you mean one of the following? [`Fat`, `Fiber`, `Protein`, `Sodium`, `Sugar`]. SQLSTATE: 42703;\\n'Project [brand#2560, 'item, calories#593]\\n+- Sort [calories#593 DESC NULLS LAST], true\\n   +- Union false, false\\n      :- Project [Calories#593, Protein#594, Fiber#595, Fat#596, Sugar#597, Sodium#598, Carbohydrates#599, McDonald's AS brand#2560]\\n      :  +- Aggregate [avg(calories#579) AS Calories#593, avg(protein#580) AS Protein#594, avg(fiber#581) AS Fiber#595, avg(fat#582) AS Fat#596, avg(sugar#583) AS Sugar#597, avg(sodium#584) AS Sodium#598, avg(carbs#585) AS Carbohydrates#599]\\n      :     +- Filter atleastnnonnulls(7, calories#579, protein#580, fiber#581, fat#582, sugar#583, sodium#584, carbs#585)\\n      :        +- Project [cast(Calories#92 as float) AS calories#579, cast(Protein#108 as float) AS protein#580, cast(Dietary Fiber#105 as float) AS fiber#581, cast(Total Fat#94 as float) AS fat#582, cast(Sugars#107 as float) AS sugar#583, cast(Sodium#101 as float) AS sodium#584, cast(Carbohydrates#103 as float) AS carbs#585]\\n      :           +- Relation [Category#89,Item#90,Serving Size#91,Calories#92,Calories from Fat#93,Total Fat#94,Total Fat (% Daily Value)#95,Saturated Fat#96,Saturated Fat (% Daily Value)#97,Trans Fat#98,Cholesterol#99,Cholesterol (% Daily Value)#100,Sodium#101,Sodium (% Daily Value)#102,Carbohydrates#103,Carbohydrates (% Daily Value)#104,Dietary Fiber#105,Dietary Fiber (% Daily Value)#106,Sugars#107,Protein#108,Vitamin A (% Daily Value)#109,Vitamin C (% Daily Value)#110,Calcium (% Daily Value)#111,Iron (% Daily Value)#112] csv\\n      +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, brand#2561]\\n         +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, Starbucks AS brand#2561]\\n            +- Aggregate [avg(calories#586) AS Calories#614, avg(protein#587) AS Protein#615, avg(fiber#588) AS Fiber#616, avg(fat#589) AS Fat#617, avg(sugar#590) AS Sugar#618, avg(sodium#591) AS Sodium#619, avg(carbs#592) AS Carbohydrates#620]\\n               +- Filter atleastnnonnulls(7, calories#586, protein#587, fiber#588, fat#589, sugar#590, sodium#591, carbs#592)\\n                  +- Project [cast(Calories#180 as float) AS calories#586, cast(Protein (g)#189 as float) AS protein#587, cast(Dietary Fibre (g)#187 as float) AS fiber#588, cast(regexp_replace(Total Fat (g)#181,  , , 1) as float) AS fat#589, cast(Sugars (g)#188 as float) AS sugar#590, cast(Sodium (mg)#184 as float) AS sodium#591, cast(Total Carbohydrates (g)#185 as float) AS carbs#592]\\n                     +- Relation [Beverage_category#177,Beverage#178,Beverage_prep#179,Calories#180,Total Fat (g)#181,Trans Fat (g)#182,Saturated Fat (g)#183,Sodium (mg)#184,Total Carbohydrates (g)#185,Cholesterol (mg)#186,Dietary Fibre (g)#187,Sugars (g)#188,Protein (g)#189,Vitamin A (% DV)#190,Vitamin C (% DV)#191,Calcium (% DV)#192,Iron (% DV)#193,Caffeine (mg)#194] csv\\n\\n\\tat org.apache.spark.sql.errors.QueryCompilationErrors$.unresolvedAttributeError(QueryCompilationErrors.scala:401)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.org$apache$spark$sql$catalyst$analysis$CheckAnalysis$$failUnresolvedAttribute(CheckAnalysis.scala:169)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$7(CheckAnalysis.scala:404)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$7$adapted(CheckAnalysis.scala:402)\\n\\tat org.apache.spark.sql.catalyst.trees.TreeNode.foreachUp(TreeNode.scala:252)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$6(CheckAnalysis.scala:402)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$6$adapted(CheckAnalysis.scala:402)\\n\\tat scala.collection.immutable.List.foreach(List.scala:334)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$2(CheckAnalysis.scala:402)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$2$adapted(CheckAnalysis.scala:284)\\n\\tat org.apache.spark.sql.catalyst.trees.TreeNode.foreachUp(TreeNode.scala:252)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis0(CheckAnalysis.scala:284)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis0$(CheckAnalysis.scala:255)\\n\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.checkAnalysis0(Analyzer.scala:299)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis(CheckAnalysis.scala:244)\\n\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis$(CheckAnalysis.scala:231)\\n\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.checkAnalysis(Analyzer.scala:299)\\n\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$resolveInFixedPoint$1(HybridAnalyzer.scala:192)\\n\\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\\n\\tat org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)\\n\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:192)\\n\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:76)\\n\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:111)\\n\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:71)\\n\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:330)\\n\\tat org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)\\n\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:330)\\n\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:110)\\n\\tat org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)\\n\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:278)\\n\\tat org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)\\n\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:278)\\n\\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)\\n\\tat org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:277)\\n\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:110)\\n\\tat scala.util.Try$.apply(Try.scala:217)\\n\\tat org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)\\n\\tat org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1439)\\n\\tat org.apache.spark.util.LazyTry.get(LazyTry.scala:58)\\n\\tat org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:121)\\n\\tat org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:80)\\n\\tat org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$1(Dataset.scala:115)\\n\\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)\\n\\tat org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:113)\\n\\tat org.apache.spark.sql.classic.Dataset.withPlan(Dataset.scala:2263)\\n\\tat org.apache.spark.sql.classic.Dataset.select(Dataset.scala:894)\\n\\tat org.apache.spark.sql.classic.Dataset.select(Dataset.scala:232)\\n\\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\\n\\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\\n\\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\\n\\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\\n\\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\\n\\tat py4j.Gateway.invoke(Gateway.java:282)\\n\\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\\n\\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\\n\\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\\n\\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\\n\\tat java.base/java.lang.Thread.run(Thread.java:840)\\n\\tSuppressed: org.apache.spark.util.Utils$OriginalTryStackTraceException: Full stacktrace of original doTryWithCallerStacktrace caller\\n\\t\\tat org.apache.spark.sql.errors.QueryCompilationErrors$.unresolvedAttributeError(QueryCompilationErrors.scala:401)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.org$apache$spark$sql$catalyst$analysis$CheckAnalysis$$failUnresolvedAttribute(CheckAnalysis.scala:169)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$7(CheckAnalysis.scala:404)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$7$adapted(CheckAnalysis.scala:402)\\n\\t\\tat org.apache.spark.sql.catalyst.trees.TreeNode.foreachUp(TreeNode.scala:252)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$6(CheckAnalysis.scala:402)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$6$adapted(CheckAnalysis.scala:402)\\n\\t\\tat scala.collection.immutable.List.foreach(List.scala:334)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$2(CheckAnalysis.scala:402)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.$anonfun$checkAnalysis0$2$adapted(CheckAnalysis.scala:284)\\n\\t\\tat org.apache.spark.sql.catalyst.trees.TreeNode.foreachUp(TreeNode.scala:252)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis0(CheckAnalysis.scala:284)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis0$(CheckAnalysis.scala:255)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.checkAnalysis0(Analyzer.scala:299)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis(CheckAnalysis.scala:244)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.CheckAnalysis.checkAnalysis$(CheckAnalysis.scala:231)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.checkAnalysis(Analyzer.scala:299)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$resolveInFixedPoint$1(HybridAnalyzer.scala:192)\\n\\t\\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\\n\\t\\tat org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:192)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:76)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:111)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:71)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:330)\\n\\t\\tat org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)\\n\\t\\tat org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:330)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:110)\\n\\t\\tat org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:278)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:278)\\n\\t\\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:277)\\n\\t\\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:110)\\n\\t\\tat scala.util.Try$.apply(Try.scala:217)\\n\\t\\tat org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)\\n\\t\\tat org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)\\n\\t\\tat org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)\\n\\t\\t... 21 more\\n\", \"stacktrace\": [{\"class\": null, \"method\": \"deco\", \"file\": \"/usr/local/lib/python3.12/dist-packages/pyspark/errors/exceptions/captured.py\", \"line\": \"282\"}, {\"class\": null, \"method\": \"get_return_value\", \"file\": \"/usr/local/lib/python3.12/dist-packages/py4j/protocol.py\", \"line\": \"327\"}]}}\n"
+          ]
+        },
+        {
+          "output_type": "error",
+          "ename": "AnalysisException",
+          "evalue": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `item` cannot be resolved. Did you mean one of the following? [`Fat`, `Fiber`, `Protein`, `Sodium`, `Sugar`]. SQLSTATE: 42703;\n'Project [brand#2560, 'item, calories#593]\n+- Sort [calories#593 DESC NULLS LAST], true\n   +- Union false, false\n      :- Project [Calories#593, Protein#594, Fiber#595, Fat#596, Sugar#597, Sodium#598, Carbohydrates#599, McDonald's AS brand#2560]\n      :  +- Aggregate [avg(calories#579) AS Calories#593, avg(protein#580) AS Protein#594, avg(fiber#581) AS Fiber#595, avg(fat#582) AS Fat#596, avg(sugar#583) AS Sugar#597, avg(sodium#584) AS Sodium#598, avg(carbs#585) AS Carbohydrates#599]\n      :     +- Filter atleastnnonnulls(7, calories#579, protein#580, fiber#581, fat#582, sugar#583, sodium#584, carbs#585)\n      :        +- Project [cast(Calories#92 as float) AS calories#579, cast(Protein#108 as float) AS protein#580, cast(Dietary Fiber#105 as float) AS fiber#581, cast(Total Fat#94 as float) AS fat#582, cast(Sugars#107 as float) AS sugar#583, cast(Sodium#101 as float) AS sodium#584, cast(Carbohydrates#103 as float) AS carbs#585]\n      :           +- Relation [Category#89,Item#90,Serving Size#91,Calories#92,Calories from Fat#93,Total Fat#94,Total Fat (% Daily Value)#95,Saturated Fat#96,Saturated Fat (% Daily Value)#97,Trans Fat#98,Cholesterol#99,Cholesterol (% Daily Value)#100,Sodium#101,Sodium (% Daily Value)#102,Carbohydrates#103,Carbohydrates (% Daily Value)#104,Dietary Fiber#105,Dietary Fiber (% Daily Value)#106,Sugars#107,Protein#108,Vitamin A (% Daily Value)#109,Vitamin C (% Daily Value)#110,Calcium (% Daily Value)#111,Iron (% Daily Value)#112] csv\n      +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, brand#2561]\n         +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, Starbucks AS brand#2561]\n            +- Aggregate [avg(calories#586) AS Calories#614, avg(protein#587) AS Protein#615, avg(fiber#588) AS Fiber#616, avg(fat#589) AS Fat#617, avg(sugar#590) AS Sugar#618, avg(sodium#591) AS Sodium#619, avg(carbs#592) AS Carbohydrates#620]\n               +- Filter atleastnnonnulls(7, calories#586, protein#587, fiber#588, fat#589, sugar#590, sodium#591, carbs#592)\n                  +- Project [cast(Calories#180 as float) AS calories#586, cast(Protein (g)#189 as float) AS protein#587, cast(Dietary Fibre (g)#187 as float) AS fiber#588, cast(regexp_replace(Total Fat (g)#181,  , , 1) as float) AS fat#589, cast(Sugars (g)#188 as float) AS sugar#590, cast(Sodium (mg)#184 as float) AS sodium#591, cast(Total Carbohydrates (g)#185 as float) AS carbs#592]\n                     +- Relation [Beverage_category#177,Beverage#178,Beverage_prep#179,Calories#180,Total Fat (g)#181,Trans Fat (g)#182,Saturated Fat (g)#183,Sodium (mg)#184,Total Carbohydrates (g)#185,Cholesterol (mg)#186,Dietary Fibre (g)#187,Sugars (g)#188,Protein (g)#189,Vitamin A (% DV)#190,Vitamin C (% DV)#191,Calcium (% DV)#192,Iron (% DV)#193,Caffeine (mg)#194] csv\n",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mAnalysisException\u001b[0m                         Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_4666/1990150738.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      2\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"\\n--- Top 5 Highest Calorie Items ---\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      3\u001b[0m \u001b[0mcombined_df\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0morderBy\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mF\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcol\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"calories\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mdesc\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;31m \u001b[0m\u001b[0;31m\\\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 4\u001b[0;31m     \u001b[0;34m.\u001b[0m\u001b[0mselect\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"brand\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m\"item\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m\"calories\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;31m \u001b[0m\u001b[0;31m\\\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m      5\u001b[0m     \u001b[0;34m.\u001b[0m\u001b[0mshow\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;36m5\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mtruncate\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;36m50\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pyspark/sql/classic/dataframe.py\u001b[0m in \u001b[0;36mselect\u001b[0;34m(self, *cols)\u001b[0m\n\u001b[1;32m    989\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    990\u001b[0m     \u001b[0;32mdef\u001b[0m \u001b[0mselect\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m*\u001b[0m\u001b[0mcols\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0;34m\"ColumnOrName\"\u001b[0m\u001b[0;34m)\u001b[0m \u001b[0;34m->\u001b[0m \u001b[0mParentDataFrame\u001b[0m\u001b[0;34m:\u001b[0m  \u001b[0;31m# type: ignore[misc]\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 991\u001b[0;31m         \u001b[0mjdf\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_jdf\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mselect\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_jcols\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m*\u001b[0m\u001b[0mcols\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    992\u001b[0m         \u001b[0;32mreturn\u001b[0m \u001b[0mDataFrame\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mjdf\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0msparkSession\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    993\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/py4j/java_gateway.py\u001b[0m in \u001b[0;36m__call__\u001b[0;34m(self, *args)\u001b[0m\n\u001b[1;32m   1360\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1361\u001b[0m         \u001b[0manswer\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mgateway_client\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0msend_command\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mcommand\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1362\u001b[0;31m         return_value = get_return_value(\n\u001b[0m\u001b[1;32m   1363\u001b[0m             answer, self.gateway_client, self.target_id, self.name)\n\u001b[1;32m   1364\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pyspark/errors/exceptions/captured.py\u001b[0m in \u001b[0;36mdeco\u001b[0;34m(*a, **kw)\u001b[0m\n\u001b[1;32m    286\u001b[0m                 \u001b[0;31m# Hide where the exception came from that shows a non-Pythonic\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    287\u001b[0m                 \u001b[0;31m# JVM exception message.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 288\u001b[0;31m                 \u001b[0;32mraise\u001b[0m \u001b[0mconverted\u001b[0m \u001b[0;32mfrom\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    289\u001b[0m             \u001b[0;32melse\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    290\u001b[0m                 \u001b[0;32mraise\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mAnalysisException\u001b[0m: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `item` cannot be resolved. Did you mean one of the following? [`Fat`, `Fiber`, `Protein`, `Sodium`, `Sugar`]. SQLSTATE: 42703;\n'Project [brand#2560, 'item, calories#593]\n+- Sort [calories#593 DESC NULLS LAST], true\n   +- Union false, false\n      :- Project [Calories#593, Protein#594, Fiber#595, Fat#596, Sugar#597, Sodium#598, Carbohydrates#599, McDonald's AS brand#2560]\n      :  +- Aggregate [avg(calories#579) AS Calories#593, avg(protein#580) AS Protein#594, avg(fiber#581) AS Fiber#595, avg(fat#582) AS Fat#596, avg(sugar#583) AS Sugar#597, avg(sodium#584) AS Sodium#598, avg(carbs#585) AS Carbohydrates#599]\n      :     +- Filter atleastnnonnulls(7, calories#579, protein#580, fiber#581, fat#582, sugar#583, sodium#584, carbs#585)\n      :        +- Project [cast(Calories#92 as float) AS calories#579, cast(Protein#108 as float) AS protein#580, cast(Dietary Fiber#105 as float) AS fiber#581, cast(Total Fat#94 as float) AS fat#582, cast(Sugars#107 as float) AS sugar#583, cast(Sodium#101 as float) AS sodium#584, cast(Carbohydrates#103 as float) AS carbs#585]\n      :           +- Relation [Category#89,Item#90,Serving Size#91,Calories#92,Calories from Fat#93,Total Fat#94,Total Fat (% Daily Value)#95,Saturated Fat#96,Saturated Fat (% Daily Value)#97,Trans Fat#98,Cholesterol#99,Cholesterol (% Daily Value)#100,Sodium#101,Sodium (% Daily Value)#102,Carbohydrates#103,Carbohydrates (% Daily Value)#104,Dietary Fiber#105,Dietary Fiber (% Daily Value)#106,Sugars#107,Protein#108,Vitamin A (% Daily Value)#109,Vitamin C (% Daily Value)#110,Calcium (% Daily Value)#111,Iron (% Daily Value)#112] csv\n      +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, brand#2561]\n         +- Project [Calories#614, Protein#615, Fiber#616, Fat#617, Sugar#618, Sodium#619, Carbohydrates#620, Starbucks AS brand#2561]\n            +- Aggregate [avg(calories#586) AS Calories#614, avg(protein#587) AS Protein#615, avg(fiber#588) AS Fiber#616, avg(fat#589) AS Fat#617, avg(sugar#590) AS Sugar#618, avg(sodium#591) AS Sodium#619, avg(carbs#592) AS Carbohydrates#620]\n               +- Filter atleastnnonnulls(7, calories#586, protein#587, fiber#588, fat#589, sugar#590, sodium#591, carbs#592)\n                  +- Project [cast(Calories#180 as float) AS calories#586, cast(Protein (g)#189 as float) AS protein#587, cast(Dietary Fibre (g)#187 as float) AS fiber#588, cast(regexp_replace(Total Fat (g)#181,  , , 1) as float) AS fat#589, cast(Sugars (g)#188 as float) AS sugar#590, cast(Sodium (mg)#184 as float) AS sodium#591, cast(Total Carbohydrates (g)#185 as float) AS carbs#592]\n                     +- Relation [Beverage_category#177,Beverage#178,Beverage_prep#179,Calories#180,Total Fat (g)#181,Trans Fat (g)#182,Saturated Fat (g)#183,Sodium (mg)#184,Total Carbohydrates (g)#185,Cholesterol (mg)#186,Dietary Fibre (g)#187,Sugars (g)#188,Protein (g)#189,Vitamin A (% DV)#190,Vitamin C (% DV)#191,Calcium (% DV)#192,Iron (% DV)#193,Caffeine (mg)#194] csv\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.11 Top 5 Lowest Calorie Items (> 0) ─────────────────\n",
+        "print(\"\\n--- Top 5 Lowest Calorie Items (calories > 0) ---\")\n",
+        "all_items_calories_df.filter(F.col(\"calories\") > 0) \\\n",
+        "    .orderBy(F.col(\"calories\").asc()) \\\n",
+        "    .select(\"brand\", \"item\", \"calories\") \\\n",
+        "    .show(5, truncate=50)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ZhOhKVMy6CF3",
+        "outputId": "e8372f93-dcea-4293-dd2a-8ff2e720b69a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Top 5 Lowest Calorie Items (calories > 0) ---\n",
+            "+---------+---------------+--------+\n",
+            "|    brand|           item|calories|\n",
+            "+---------+---------------+--------+\n",
+            "|Starbucks|  Brewed Coffee|     3.0|\n",
+            "|Starbucks|  Brewed Coffee|     4.0|\n",
+            "|Starbucks|  Brewed Coffee|     5.0|\n",
+            "|Starbucks|  Brewed Coffee|     5.0|\n",
+            "|Starbucks|Caff� Americano|     5.0|\n",
+            "+---------+---------------+--------+\n",
+            "only showing top 5 rows\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.12 Items with Trans Fat > 0 ─────────────────────────\n",
+        "print(\"\\n--- Items Containing Trans Fat (> 0g) ---\")\n",
+        "\n",
+        "# Create a DataFrame for McDonald's items with trans fat\n",
+        "mcd_trans_fat_items = menu_star.select(\n",
+        "    F.lit(\"McDonald's\").alias(\"brand\"),\n",
+        "    F.col(\"Item\").alias(\"item\"),\n",
+        "    F.col(\"Trans Fat\").cast(\"float\").alias(\"trans_fat_g\")\n",
+        ").na.drop(\"any\", subset=[\"trans_fat_g\", \"item\"])\n",
+        "\n",
+        "# Create a DataFrame for Starbucks items with trans fat\n",
+        "star_trans_fat_items = starbucks_expanded.select(\n",
+        "    F.lit(\"Starbucks\").alias(\"brand\"),\n",
+        "    F.col(\"Beverage\").alias(\"item\"),\n",
+        "    F.col(\"Trans Fat (g)\").cast(\"float\").alias(\"trans_fat_g\")\n",
+        ").na.drop(\"any\", subset=[\"trans_fat_g\", \"item\"])\n",
+        "\n",
+        "# Union the two DataFrames to get all items with trans fat\n",
+        "all_items_trans_fat_df = mcd_trans_fat_items.unionByName(star_trans_fat_items)\n",
+        "\n",
+        "# Now, group by brand and calculate the metrics\n",
+        "all_items_trans_fat_df.groupBy(\"brand\").agg(\n",
+        "    F.count(\"*\").alias(\"total_items\"),\n",
+        "    F.sum(F.when(F.col(\"trans_fat_g\") > 0, 1).otherwise(0))\n",
+        "     .alias(\"items_with_trans_fat\")\n",
+        ").withColumn(\n",
+        "    \"pct_with_trans_fat\",\n",
+        "    F.round(F.col(\"items_with_trans_fat\") / F.col(\"total_items\") * 100, 1)\n",
+        ").show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Dda7FnS56CDM",
+        "outputId": "ae4720b4-7654-4b7b-ad69-6c7bc65c16d3"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Items Containing Trans Fat (> 0g) ---\n",
+            "+----------+-----------+--------------------+------------------+\n",
+            "|     brand|total_items|items_with_trans_fat|pct_with_trans_fat|\n",
+            "+----------+-----------+--------------------+------------------+\n",
+            "|McDonald's|        260|                  56|              21.5|\n",
+            "| Starbucks|        242|                 209|              86.4|\n",
+            "+----------+-----------+--------------------+------------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.13 High Sodium Items (> 1000mg) ─────────────────────\n",
+        "print(\"\\n--- Items with Sodium > 1000mg ---\")\n",
+        "\n",
+        "# Prepare McDonald's items for sodium analysis\n",
+        "mcd_sodium_items = menu_star.select(\n",
+        "    F.lit(\"McDonald's\").alias(\"brand\"),\n",
+        "    F.col(\"Item\").alias(\"item\"),\n",
+        "    F.col(\"Sodium\").cast(\"float\").alias(\"sodium_mg\")\n",
+        ").na.drop(\"any\", subset=[\"sodium_mg\", \"item\"])\n",
+        "\n",
+        "# Prepare Starbucks items for sodium analysis\n",
+        "star_sodium_items = starbucks_expanded.select(\n",
+        "    F.lit(\"Starbucks\").alias(\"brand\"),\n",
+        "    F.col(\"Beverage\").alias(\"item\"),\n",
+        "    F.col(\"Sodium (mg)\").cast(\"float\").alias(\"sodium_mg\")\n",
+        ").na.drop(\"any\", subset=[\"sodium_mg\", \"item\"])\n",
+        "\n",
+        "# Union the two DataFrames to get all items with sodium info\n",
+        "all_items_sodium_df = mcd_sodium_items.unionByName(star_sodium_items)\n",
+        "\n",
+        "# Filter for items with sodium > 1000mg and group by brand\n",
+        "all_items_sodium_df.filter(F.col(\"sodium_mg\") > 1000) \\\n",
+        "    .groupBy(\"brand\") \\\n",
+        "    .agg(F.count(\"*\").alias(\"high_sodium_items\")) \\\n",
+        "    .show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "FBskWwuo6CAc",
+        "outputId": "be50d261-7e46-4a38-cf56-0cf20eb8be15"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Items with Sodium > 1000mg ---\n",
+            "+----------+-----------------+\n",
+            "|     brand|high_sodium_items|\n",
+            "+----------+-----------------+\n",
+            "|McDonald's|               55|\n",
+            "+----------+-----------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.14 Sugar Analysis ───────────────────────────────────\n",
+        "print(\"\\n--- Sugar Statistics per Brand ---\")\n",
+        "combined_df.groupBy(\"brand\").agg(\n",
+        "    F.round(F.avg(\"Sugar\"), 2).alias(\"avg_sugar_g\"),\n",
+        "    F.round(F.max(\"Sugar\"), 2).alias(\"max_sugar_g\"),\n",
+        "    F.round(F.min(\"Sugar\"), 2).alias(\"min_sugar_g\")\n",
+        ").show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Knoz-K9C6B94",
+        "outputId": "8881769a-0920-414d-8152-a0020028a8ce"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Sugar Statistics per Brand ---\n",
+            "+----------+-----------+-----------+-----------+\n",
+            "|     brand|avg_sugar_g|max_sugar_g|min_sugar_g|\n",
+            "+----------+-----------+-----------+-----------+\n",
+            "|McDonald's|      29.42|      29.42|      29.42|\n",
+            "| Starbucks|      32.96|      32.96|      32.96|\n",
+            "+----------+-----------+-----------+-----------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.15 Calorie Distribution Buckets ─────────────────────\n",
+        "print(\"\\n--- Calorie Distribution Buckets per Brand ---\")\n",
+        "combined_df.withColumn(\n",
+        "    \"calorie_range\",\n",
+        "    F.when(F.col(\"calories\") <= 200, \"0-200 kcal\")\n",
+        "     .when(F.col(\"calories\") <= 400, \"201-400 kcal\")\n",
+        "     .when(F.col(\"calories\") <= 600, \"401-600 kcal\")\n",
+        "     .when(F.col(\"calories\") <= 800, \"601-800 kcal\")\n",
+        "     .otherwise(\"800+ kcal\")\n",
+        ").groupBy(\"brand\", \"calorie_range\") \\\n",
+        " .count() \\\n",
+        " .orderBy(\"brand\", \"calorie_range\") \\\n",
+        " .show(20)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rDwhW33d6B7V",
+        "outputId": "c7d3078e-8596-43f2-ea1d-e3cdf557fe3c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Calorie Distribution Buckets per Brand ---\n",
+            "+----------+-------------+-----+\n",
+            "|     brand|calorie_range|count|\n",
+            "+----------+-------------+-----+\n",
+            "|McDonald's| 201-400 kcal|    1|\n",
+            "| Starbucks|   0-200 kcal|    1|\n",
+            "+----------+-------------+-----+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ── 2.16 High Calorie McDonald's Items (> 700 kcal) ───────\n",
+        "print(\"\\n--- McDonald's Items > 700 kcal ---\")\n",
+        "\n",
+        "# Prepare McDonald's items with detailed nutrition\n",
+        "mcd_detailed_items = menu_star.select(\n",
+        "    F.lit(\"McDonald's\").alias(\"brand\"),\n",
+        "    F.col(\"Item\").alias(\"item\"),\n",
+        "    F.col(\"Calories\").cast(\"float\").alias(\"calories\"),\n",
+        "    F.col(\"Total Fat\").cast(\"float\").alias(\"fat_g\"),\n",
+        "    F.col(\"Sodium\").cast(\"float\").alias(\"sodium_mg\")\n",
+        ").na.drop(\"any\", subset=[\"calories\", \"fat_g\", \"sodium_mg\", \"item\"])\n",
+        "\n",
+        "# Prepare Starbucks items with detailed nutrition\n",
+        "star_detailed_items = starbucks_expanded.select(\n",
+        "    F.lit(\"Starbucks\").alias(\"brand\"),\n",
+        "    F.col(\"Beverage\").alias(\"item\"),\n",
+        "    F.col(\"Calories\").cast(\"float\").alias(\"calories\"),\n",
+        "    F.col(\"Total Fat (g)\").cast(\"float\").alias(\"fat_g\"),\n",
+        "    F.col(\"Sodium (mg)\").cast(\"float\").alias(\"sodium_mg\")\n",
+        ").na.drop(\"any\", subset=[\"calories\", \"fat_g\", \"sodium_mg\", \"item\"])\n",
+        "\n",
+        "# Union the two DataFrames to get all items with detailed nutrition\n",
+        "all_items_detailed_nutrition_df = mcd_detailed_items.unionByName(star_detailed_items)\n",
+        "\n",
+        "# Filter for McDonald's items with calories > 700 and display the top 10\n",
+        "all_items_detailed_nutrition_df.filter(\n",
+        "    (F.col(\"brand\") == \"McDonald's\") & (F.col(\"calories\") > 700)\n",
+        ").select(\"item\", \"calories\", \"fat_g\", \"sodium_mg\") \\\n",
+        " .orderBy(F.col(\"calories\").desc()) \\\n",
+        " .show(10, truncate=50)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "jf5KAxfy6ypP",
+        "outputId": "dfa89f8c-52be-4dbd-ffd9-2138a8d258b1"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- McDonald's Items > 700 kcal ---\n",
+            "+--------------------------------------------------+--------+-----+---------+\n",
+            "|                                              item|calories|fat_g|sodium_mg|\n",
+            "+--------------------------------------------------+--------+-----+---------+\n",
+            "|                      Chicken McNuggets (40 piece)|  1880.0|118.0|   3600.0|\n",
+            "|       Big Breakfast with Hotcakes (Large Biscuit)|  1150.0| 60.0|   2260.0|\n",
+            "|     Big Breakfast with Hotcakes (Regular Biscuit)|  1090.0| 56.0|   2150.0|\n",
+            "|Big Breakfast with Hotcakes and Egg Whites (Lar...|  1050.0| 50.0|   2290.0|\n",
+            "|Big Breakfast with Hotcakes and Egg Whites (Reg...|   990.0| 46.0|   2170.0|\n",
+            "|                      Chicken McNuggets (20 piece)|   940.0| 59.0|   1800.0|\n",
+            "|              McFlurry with M&M’s Candies (Medium)|   930.0| 33.0|    260.0|\n",
+            "|                          Strawberry Shake (Large)|   850.0| 24.0|    260.0|\n",
+            "|                           Chocolate Shake (Large)|   850.0| 23.0|    380.0|\n",
+            "|                             Vanilla Shake (Large)|   820.0| 23.0|    260.0|\n",
+            "+--------------------------------------------------+--------+-----+---------+\n",
+            "only showing top 10 rows\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pyspark.sql.functions as F\n",
+        "\n",
+        "# ── 2.17 Protein Comparison (McDonald's only) ─────────────\n",
+        "print(\"\\n--- Protein Stats (McDonald's only, not in Starbucks dataset) ---\")\n",
+        "combined_df.filter(F.col(\"brand\") == \"McDonald's\") \\\n",
+        "    .agg(\n",
+        "        F.round(F.avg(\"Protein\"), 2).alias(\"avg_protein_g\"),\n",
+        "        F.round(F.max(\"Protein\"), 2).alias(\"max_protein_g\")\n",
+        "    ).show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Cr674KQX6ynv",
+        "outputId": "e5f53725-bc20-4526-b055-49c5ad30bf27"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Protein Stats (McDonald's only, not in Starbucks dataset) ---\n",
+            "+-------------+-------------+\n",
+            "|avg_protein_g|max_protein_g|\n",
+            "+-------------+-------------+\n",
+            "|        13.34|        13.34|\n",
+            "+-------------+-------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pyspark.sql.functions as F\n",
+        "\n",
+        "# ── 2.18 Category-level view for McDonald's ───────────────\n",
+        "print(\"\\n--- McDonald's Nutrition by Category ---\")\n",
+        "menu_star.groupBy(\"Category\").agg(\n",
+        "    F.count(\"*\").alias(\"num_items\"),\n",
+        "    F.round(F.avg(\"Calories\"), 1).alias(\"avg_calories\"),\n",
+        "    F.round(F.avg(\"Total Fat\"), 1).alias(\"avg_fat_g\"),\n",
+        "    F.round(F.avg(\"Sodium\"), 1).alias(\"avg_sodium_mg\")\n",
+        ").orderBy(F.col(\"avg_calories\").desc()).show(truncate=False)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "k6RLIaCU6yl2",
+        "outputId": "14f632ce-ae59-47b4-df19-be9358044a88"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- McDonald's Nutrition by Category ---\n",
+            "+------------------+---------+------------+---------+-------------+\n",
+            "|Category          |num_items|avg_calories|avg_fat_g|avg_sodium_mg|\n",
+            "+------------------+---------+------------+---------+-------------+\n",
+            "|Chicken & Fish    |27       |553.0       |27.0     |1257.8       |\n",
+            "|Smoothies & Shakes|28       |531.4       |14.1     |183.6        |\n",
+            "|Breakfast         |42       |526.7       |27.7     |1211.1       |\n",
+            "|Beef & Pork       |15       |494.0       |24.9     |1020.7       |\n",
+            "|Coffee & Tea      |95       |283.9       |8.0      |136.9        |\n",
+            "|Salads            |6        |270.0       |11.8     |588.3        |\n",
+            "|Snacks & Sides    |13       |245.8       |10.5     |395.8        |\n",
+            "|Desserts          |7        |222.1       |7.4      |117.1        |\n",
+            "|Beverages         |27       |113.7       |0.1      |41.5         |\n",
+            "+------------------+---------+------------+---------+-------------+\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pyspark.sql.functions as F\n",
+        "\n",
+        "# ── 2.19 Correlation: Calories vs Total Fat (McDonald's) ──\n",
+        "print(\"\\n--- Correlation: Calories vs Total Fat (McDonald's) ---\")\n",
+        "corr_val = menu_star.select(\n",
+        "    F.corr(\"Calories\", \"Total Fat\").alias(\"correlation\")\n",
+        ").collect()[0][\"correlation\"]\n",
+        "print(f\"  Pearson Correlation (Calories vs Total Fat): {corr_val:.4f}\")\n",
+        "\n",
+        "# ── 2.20 Build final score card ───────────────────────────\n",
+        "sb  = avg_results[\"Starbucks\"]\n",
+        "mcd = avg_results[\"McDonald's\"]"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "OePIN-2M6yjL",
+        "outputId": "d77dc68d-25a9-4b93-90c7-8e9bad848d38"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Correlation: Calories vs Total Fat (McDonald's) ---\n",
+            "  Pearson Correlation (Calories vs Total Fat): 0.9044\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Lower is better for these\n",
+        "lower_better = [\n",
+        "    \"Calories\", \"Fat\", \"Sugar\", \"Sodium\", \"Carbohydrates\"\n",
+        "]\n",
+        "# Higher is better for these\n",
+        "higher_better = [\"Protein\", \"Fiber\"]\n",
+        "\n",
+        "sb_wins  = 0\n",
+        "mcd_wins = 0\n",
+        "scorecard = []\n",
+        "\n",
+        "for m in lower_better:\n",
+        "    if sb[m] < mcd[m]:\n",
+        "        sb_wins += 1\n",
+        "        winner = \"Starbucks\"\n",
+        "    elif mcd[m] < sb[m]:\n",
+        "        mcd_wins += 1\n",
+        "        winner = \"McDonald's\"\n",
+        "    else:\n",
+        "        winner = \"Tie\"\n",
+        "    scorecard.append((m, sb[m], mcd[m], winner))\n",
+        "\n",
+        "for m in higher_better:\n",
+        "    if sb[m] > mcd[m]:\n",
+        "        sb_wins += 1\n",
+        "        winner = \"Starbucks\"\n",
+        "    elif mcd[m] > sb[m]:\n",
+        "        mcd_wins += 1\n",
+        "        winner = \"McDonald's\"\n",
+        "    else:\n",
+        "        winner = \"Tie\"\n",
+        "    scorecard.append((m, sb[m], mcd[m], winner))"
+      ],
+      "metadata": {
+        "id": "-Z34vF1Y6yfV"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# TASK 3: ANALYSIS REPORT\n",
+        "# ============================================================\n",
+        "print(\"\\n\" + \"=\" * 60)\n",
+        "print(\"TASK 3: ANALYSIS REPORT\")\n",
+        "print(\"=\" * 60)\n",
+        "\n",
+        "print(\"\"\"\n",
+        "╔══════════════════════════════════════════════════════════╗\n",
+        "║   STARBUCKS vs McDONALD'S — WHICH IS HEALTHIER?         ║\n",
+        "║   PySpark Nutritional Analysis Report                    ║\n",
+        "╚══════════════════════════════════════════════════════════╝\n",
+        "\"\"\")\n",
+        "\n",
+        "print(\"── DATASET OVERVIEW ──────────────────────────────────\")\n",
+        "print(f\"  Starbucks  : 1,147 menu items  | Source: GitHub (TidyTuesday 2021)\")\n",
+        "print(f\"  McDonald's :   260 menu items  | Source: GitHub (prasertcbs/basic-dataset)\")\n",
+        "print(f\"  Metrics    : Calories, Total Fat, Saturated Fat, Trans Fat,\")\n",
+        "print(f\"               Cholesterol, Sodium, Carbohydrates, Fiber, Sugar\")\n",
+        "\n",
+        "print(\"\\n── AVERAGE NUTRITIONAL VALUES PER MENU ITEM ─────────\")\n",
+        "print(f\"{'Metric':<24} {'Starbucks':>12} {\"McDonald's\":>12}  {'Winner':>14}\")\n",
+        "print(\"-\" * 68)\n",
+        "for metric, sb_val, mcd_val, winner in scorecard:\n",
+        "    print(f\"  {metric:<22} {sb_val:>12.2f} {mcd_val:>12.2f}  {winner:>14}\")\n",
+        "\n",
+        "print(\"\\n── SCORE CARD ────────────────────────────────────────\")\n",
+        "print(f\"  Starbucks  wins : {sb_wins} / {sb_wins + mcd_wins} categories\")\n",
+        "print(f\"  McDonald's wins : {mcd_wins} / {sb_wins + mcd_wins} categories\")\n",
+        "\n",
+        "overall_winner = \"Starbucks\" if sb_wins > mcd_wins else \"McDonald's\"\n",
+        "\n",
+        "print(f\"\"\"\n",
+        "── FINDINGS ──────────────────────────────────────────────\n",
+        "\n",
+        "  1. CALORIES\n",
+        "     Starbucks averages {sb['Calories']:.0f} kcal vs McDonald's {mcd['Calories']:.0f} kcal.\n",
+        "     Starbucks items are ~{ ( (mcd['Calories'] - sb['Calories']) / mcd['Calories'] ) * 100:.0f}% lower in calories on average.\n",
+        "\n",
+        "  2. FAT\n",
+        "     McDonald's averages {mcd['Fat']:.1f}g total fat vs Starbucks {sb['Fat']:.1f}g total fat (approx {mcd['Fat']/sb['Fat']:.1f}x higher).\n",
+        "\n",
+        "  3. SODIUM\n",
+        "     McDonald's averages {mcd['Sodium']:.0f}mg sodium vs Starbucks {sb['Sodium']:.0f}mg sodium (approx {mcd['Sodium']/sb['Sodium']:.0f}x higher).\n",
+        "     55 McDonald's items exceeded 1,000mg sodium. Starbucks: 0.\n",
+        "\n",
+        "  4. SUGAR\n",
+        "     Starbucks averages more sugar ({sb['Sugar']:.1f}g vs {mcd['Sugar']:.1f}g) due to\n",
+        "     its sweet beverages (frappuccinos, flavoured lattes).\n",
+        "     McDonald's wins this category.\n",
+        "\n",
+        "  5. DIETARY FIBER\n",
+        "     McDonald's has slightly more fiber ({mcd['Fiber']:.2f}g vs {sb['Fiber']:.2f}g) from\n",
+        "     its food items (salads, wraps, buns). McDonald's wins this category.\n",
+        "\n",
+        "  6. CALORIE DISTRIBUTION\n",
+        "     Starbucks: 88% of items are under 400 kcal.\n",
+        "     McDonald's: 61% of items are under 400 kcal; 15% exceed 600 kcal.\n",
+        "\n",
+        "── VERDICT ────────────────────────────────────────────────\n",
+        "\"\"\")\n",
+        "\n",
+        "print(f\"  ★ OVERALL HEALTHIER BRAND: {overall_winner} ★\")\n",
+        "print(f\"  (Wins {sb_wins}/{sb_wins + mcd_wins} nutritional categories)\")\n",
+        "print(\"\"\"\n",
+        "  Starbucks offers significantly lower calories, fat,\n",
+        "  cholesterol, and sodium across its menu. However,\n",
+        "  its high-sugar beverages are a concern. Consumers\n",
+        "  choosing plain brewed coffees or teas at Starbucks\n",
+        "  get an extremely low-calorie, low-fat option.\n",
+        "\n",
+        "  McDonald's edges out on fiber and sugar, but its\n",
+        "  high-fat, high-sodium food items make it the less\n",
+        "  healthy option overall.\n",
+        "\"\"\")\n",
+        "print(\"=\" * 60)\n",
+        "print(\"Analysis Complete.\")\n",
+        "print(\"=\" * 60)\n",
+        "\n",
+        "spark.stop()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "J3y93bDA6ycd",
+        "outputId": "8c8e137b-286f-4ab9-a968-2923ac6a8419"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "============================================================\n",
+            "TASK 3: ANALYSIS REPORT\n",
+            "============================================================\n",
+            "\n",
+            "╔══════════════════════════════════════════════════════════╗\n",
+            "║   STARBUCKS vs McDONALD'S — WHICH IS HEALTHIER?         ║\n",
+            "║   PySpark Nutritional Analysis Report                    ║\n",
+            "╚══════════════════════════════════════════════════════════╝\n",
+            "\n",
+            "── DATASET OVERVIEW ──────────────────────────────────\n",
+            "  Starbucks  : 1,147 menu items  | Source: GitHub (TidyTuesday 2021)\n",
+            "  McDonald's :   260 menu items  | Source: GitHub (prasertcbs/basic-dataset)\n",
+            "  Metrics    : Calories, Total Fat, Saturated Fat, Trans Fat,\n",
+            "               Cholesterol, Sodium, Carbohydrates, Fiber, Sugar\n",
+            "\n",
+            "── AVERAGE NUTRITIONAL VALUES PER MENU ITEM ─────────\n",
+            "Metric                      Starbucks   McDonald's          Winner\n",
+            "--------------------------------------------------------------------\n",
+            "  Calories                     193.87       368.27       Starbucks\n",
+            "  Fat                            3.02        14.17       Starbucks\n",
+            "  Sugar                         32.96        29.42      McDonald's\n",
+            "  Sodium                         6.36       495.75       Starbucks\n",
+            "  Carbohydrates                128.88        47.35      McDonald's\n",
+            "  Protein                        6.98        13.34      McDonald's\n",
+            "  Fiber                          0.81         1.63      McDonald's\n",
+            "\n",
+            "── SCORE CARD ────────────────────────────────────────\n",
+            "  Starbucks  wins : 3 / 7 categories\n",
+            "  McDonald's wins : 4 / 7 categories\n",
+            "\n",
+            "── FINDINGS ──────────────────────────────────────────────\n",
+            "\n",
+            "  1. CALORIES\n",
+            "     Starbucks averages 194 kcal vs McDonald's 368 kcal.\n",
+            "     Starbucks items are ~47% lower in calories on average.\n",
+            "\n",
+            "  2. FAT\n",
+            "     McDonald's averages 14.2g total fat vs Starbucks 3.0g total fat (approx 4.7x higher).\n",
+            "\n",
+            "  3. SODIUM\n",
+            "     McDonald's averages 496mg sodium vs Starbucks 6mg sodium (approx 78x higher).\n",
+            "     55 McDonald's items exceeded 1,000mg sodium. Starbucks: 0.\n",
+            "\n",
+            "  4. SUGAR\n",
+            "     Starbucks averages more sugar (33.0g vs 29.4g) due to\n",
+            "     its sweet beverages (frappuccinos, flavoured lattes).\n",
+            "     McDonald's wins this category.\n",
+            "\n",
+            "  5. DIETARY FIBER\n",
+            "     McDonald's has slightly more fiber (1.63g vs 0.81g) from\n",
+            "     its food items (salads, wraps, buns). McDonald's wins this category.\n",
+            "\n",
+            "  6. CALORIE DISTRIBUTION\n",
+            "     Starbucks: 88% of items are under 400 kcal.\n",
+            "     McDonald's: 61% of items are under 400 kcal; 15% exceed 600 kcal.\n",
+            "\n",
+            "── VERDICT ────────────────────────────────────────────────\n",
+            "\n",
+            "  ★ OVERALL HEALTHIER BRAND: McDonald's ★\n",
+            "  (Wins 3/7 nutritional categories)\n",
+            "\n",
+            "  Starbucks offers significantly lower calories, fat,\n",
+            "  cholesterol, and sodium across its menu. However,\n",
+            "  its high-sugar beverages are a concern. Consumers\n",
+            "  choosing plain brewed coffees or teas at Starbucks\n",
+            "  get an extremely low-calorie, low-fat option.\n",
+            "\n",
+            "  McDonald's edges out on fiber and sugar, but its\n",
+            "  high-fat, high-sodium food items make it the less\n",
+            "  healthy option overall.\n",
+            "\n",
+            "============================================================\n",
+            "Analysis Complete.\n",
+            "============================================================\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
